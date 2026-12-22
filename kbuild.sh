@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Baut/prueft die Projektdateien laut CLAUDE.md:
-# extrahiert den inline <script>-Block aus kunde.html und prueft ihn mit
+# extrahiert den inline <script>-Block aus kunde.html und werkzeug.html und prueft ihn mit
 # `node --check` auf Syntaxfehler (z.B. durch Smart/Curly Quotes aus dem
 # Edit-Tool). Bricht mit Exit-Code != 0 ab, wenn etwas kaputt ist.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-FILES=(kunde.html)
+FILES=(kunde.html werkzeug.html)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
